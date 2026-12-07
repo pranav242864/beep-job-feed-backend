@@ -1,4 +1,4 @@
-
+import os
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -39,6 +39,8 @@ class JobFeedHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("127.0.0.1", 8000), JobFeedHandler)
-    print("Job Feed API running at http://127.0.0.1:8000")
+    port = int(os.environ.get("PORT", 8000))
+    server = HTTPServer(("0.0.0.0", port), JobFeedHandler)
+
+    print(f"Job Feed API running on port {port}")
     server.serve_forever()
