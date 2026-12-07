@@ -8,4 +8,3 @@
 - **Endpoint implementation — `server.py` (Lines 12–38):** Added `GET /jobs`, parsed `city` and `q` query parameters, reused the search function, returned JSON with appropriate headers, and handled unknown routes with HTTP 404.
 - **Server startup — `server.py` (Lines 41–44):** Configured the local server on port 8000; used Python's standard library to avoid adding an external framework dependency.
 - **Verification:** Kept the supplied tests unchanged; all three pass. Manually tested the API, filtering and newest-first ordering.
-- **Time Taken:** Approximately 1 hour 40 minutes.
